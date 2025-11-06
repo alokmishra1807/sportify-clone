@@ -1,5 +1,4 @@
 import 'dart:convert';
-// ignore_for_file: non_constant_identifier_names
 
 class SongModel {
   final String id;
@@ -8,6 +7,7 @@ class SongModel {
   final String thumbnail_url;
   final String song_url;
   final String hex_code;
+
   SongModel({
     required this.id,
     required this.song_name,
@@ -48,9 +48,9 @@ class SongModel {
 
   factory SongModel.fromMap(Map<String, dynamic> map) {
     return SongModel(
-      id: map['id'] ?? '',
+      id: map['_id']?.toString() ?? map['id']?.toString() ?? '',
       song_name: map['song_name'] ?? '',
-      artist: map['artist'] as String,
+      artist: map['artist'] ?? '',
       thumbnail_url: map['thumbnail_url'] ?? '',
       song_url: map['song_url'] ?? '',
       hex_code: map['hex_code'] ?? '',
@@ -60,7 +60,7 @@ class SongModel {
   String toJson() => json.encode(toMap());
 
   factory SongModel.fromJson(String source) =>
-      SongModel.fromMap(json.decode(source) as Map<String, dynamic>);
+      SongModel.fromMap(json.decode(source));
 
   @override
   String toString() {
@@ -69,8 +69,6 @@ class SongModel {
 
   @override
   bool operator ==(covariant SongModel other) {
-    if (identical(this, other)) return true;
-
     return other.id == id &&
         other.song_name == song_name &&
         other.artist == artist &&

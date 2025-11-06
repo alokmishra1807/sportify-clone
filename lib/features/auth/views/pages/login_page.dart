@@ -22,6 +22,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   final passwordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
+  
+
   @override
   void dispose() {
     emailController.dispose();
@@ -36,27 +38,31 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       authViewmodelProvider.select((val) => val?.isLoading == true),
     );
 
-    ref.listen(authViewmodelProvider, (_, next) {
-      next?.when(
-        data: (data) {
-          if (!mounted) return;
-          // push to home route
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => HomePage()),
-          );
-        },
-        error: (error, st) {
-          showSnackBar(context, error.toString());
-        },
-        loading: () {},
-      );
-    });
+ref.listen(
+      authViewmodelProvider,
+      (_, next) {
+        next?.when(
+          data: (data) {
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const HomePage(),
+              ),
+              (_) => false,
+            );
+          },
+          error: (error, st) {
+            showSnackBar(context, error.toString());
+          },
+          loading: () {},
+        );
+      },
+    );
     return Scaffold(
       // appBar: AppBar(),
       resizeToAvoidBottomInset: true,
       
-      body: isLoading? const Loader() : Padding(
+      body: isLoading? const Loader(text: 'Press Back to get Logged In',) : Padding(
         padding: const EdgeInsets.all(15.0),
         child: Form(
           key: formKey,

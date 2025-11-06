@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/theme/app_pallette.dart';
 import 'package:frontend/features/home/view/pages/library_page.dart';
 import 'package:frontend/features/home/view/pages/song_page.dart';
+import 'package:frontend/features/home/view/widgets/music_slab.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -29,10 +30,10 @@ class _HomePageState extends ConsumerState<HomePage> {
       body: Stack(
         children: [
           pages[selectedIndex],
-          // const Positioned(
-          //   bottom: 0,
-          //   child: MusicSlab(),
-          // ),
+          const Positioned(
+            bottom: 0,
+            child: MusicSlab(),
+          ),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(

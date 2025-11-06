@@ -46,7 +46,46 @@ final class GetAllSongsProvider
   }
 }
 
-String _$getAllSongsHash() => r'1f96ac28245ecdc0545aa32711dbefeec10e7251';
+String _$getAllSongsHash() => r'7c6aa124cbd07233644932be658cdc48d5f2e364';
+
+@ProviderFor(getFavSongs)
+const getFavSongsProvider = GetFavSongsProvider._();
+
+final class GetFavSongsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<SongModel>>,
+          List<SongModel>,
+          FutureOr<List<SongModel>>
+        >
+    with $FutureModifier<List<SongModel>>, $FutureProvider<List<SongModel>> {
+  const GetFavSongsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getFavSongsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getFavSongsHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<SongModel>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<SongModel>> create(Ref ref) {
+    return getFavSongs(ref);
+  }
+}
+
+String _$getFavSongsHash() => r'01f6a7c01805048a34e2bb473dcfc54a7f9663cd';
 
 @ProviderFor(HomeViewModel)
 const homeViewModelProvider = HomeViewModelProvider._();
@@ -59,7 +98,7 @@ final class HomeViewModelProvider
         argument: null,
         retry: null,
         name: r'homeViewModelProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -80,7 +119,7 @@ final class HomeViewModelProvider
   }
 }
 
-String _$homeViewModelHash() => r'3e4d6a20e77b49cd3bec72c6629d384a22b35b15';
+String _$homeViewModelHash() => r'baaef961dea55a9b7e270bb7e71f35320931ace7';
 
 abstract class _$HomeViewModel extends $Notifier<AsyncValue<dynamic>?> {
   AsyncValue<dynamic>? build();
